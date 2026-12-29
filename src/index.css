@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@custom-variant wide (@media (min-width: 900px));
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
+@theme {
+  --font-sans: 'Archivo Variable', 'Anek Tamil Variable', system-ui, sans-serif;
+  --color-wall: #e4e3e8;
+  --color-ink: #0b0b0f;
+  --color-ultra: #2418ff;
+  --color-sticker: #ffe600;
+  --color-whatsapp: #0b7a43;
+}
+
+html { scroll-behavior: smooth; background: var(--color-ink); }
+body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-wall); font-size: 1.0625rem; line-height: 1.5; }
+h1, h2, h3 { text-wrap: balance; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-ultra); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-sticker); }
+section[id] { scroll-margin-top: 64px; }
+
+/* Headlines: very wide, very heavy */
+.big { font-weight: 850; font-stretch: 122%; line-height: 0.88; letter-spacing: -0.045em; }
+.mid { font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -0.03em; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0 1.5rem; font-weight: 750; font-stretch: 106%; letter-spacing: -0.01em; transition: transform 0.15s, background-color 0.15s; }
+.btn:active { transform: scale(0.97); }
+.noscroll { scrollbar-width: none; }
+.noscroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
