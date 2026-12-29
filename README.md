@@ -22,3 +22,8 @@ The sample artwork was rendered for this site using 3D models from Khronos glTF 
 Car Concept (c) Darmstadt Graphics Group, by Eric Chadwick, CC BY 4.0. A Beautiful Game, CC BY 4.0.
 Antique Camera, BoomBox, Lantern, Dragon, Scattering Skull and Plant: CC0 / CC BY 4.0.
 Check https://github.com/KhronosGroup/glTF-Sample-Assets and keep the credit if you sell these samples.
+
+## Deploys
+
+Every push to `main` goes live on Netlify through `.github/workflows/deploy.yml`. Pull requests get a preview link.
+It needs two repository secrets: `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`.

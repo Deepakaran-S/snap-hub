@@ -1,0 +1,63 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NETLIFY_CLI: netlify-cli@27.33.0
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      MESSAGE: ${{ github.sha }}
+      PR: ${{ github.event.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Type-check and build
+        run: npm run build
+
+      - name: Check Netlify secrets
+        id: secrets
+        run: |
+          if [ -n "$NETLIFY_AUTH_TOKEN" ] && [ -n "$NETLIFY_SITE_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            echo "::notice::No Netlify secrets here (normal for forks). Built, not deployed."
+          else
+            echo "::error::Add NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Deploy live site
+        if: steps.secrets.outputs.ready == 'true' && github.ref == 'refs/heads/main'
+        run: npx --yes "$NETLIFY_CLI" deploy --prod --no-build --dir=dist --message "$MESSAGE" --json | tee deploy.json
+
+      - name: Deploy preview
+        if: steps.secrets.outputs.ready == 'true' && github.event_name == 'pull_request'
+        run: npx --yes "$NETLIFY_CLI" deploy --alias "pr-$PR" --no-build --dir=dist --message "$MESSAGE" --json | tee deploy.json
+
+      - name: Show the link
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then key=.deploy_url; else key=.url; fi
+          echo "Deployed: $(jq -r "$key" deploy.json)" >> "$GITHUB_STEP_SUMMARY"
