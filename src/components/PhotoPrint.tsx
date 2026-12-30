@@ -10,7 +10,7 @@ import { SizePicker } from './SizePicker'
 
 const STYLES: PhotoStyle[] = ['edge to edge', 'white border']
 
-export function PhotoPrint() {
+export function PhotoPrint({ title: Title = 'h2' }: { title?: 'h1' | 'h2' }) {
   const [src, setSrc] = useState('')
   const [style, setStyle] = useState<PhotoStyle>('white border')
   const [size, setSize] = useState<Size>('A4')
@@ -49,7 +49,7 @@ export function PhotoPrint() {
         </Room>
       </div>
       <div className="flex flex-col items-start justify-center gap-6 px-4 py-12 wide:px-8 wide:py-24">
-        <h2 className="big text-[clamp(2.7rem,5.4vw,5.6rem)]">Print your own</h2>
+        <Title className="big text-[clamp(2.7rem,5.4vw,5.6rem)]">{Title === 'h1' ? 'Custom photo posters' : 'Print your own'}</Title>
         <p className="max-w-md text-lg leading-snug">Your trip, your gang, your dog. See it on a wall at real size before you order. Same price as any poster.</p>
         <input ref={input} type="file" accept="image/*" tabIndex={-1} aria-label="Photo file" className="sr-only" onChange={(e) => { void load(e.target.files?.[0]); e.target.value = '' }} />
         <button onClick={choose} aria-describedby="photo-error" className={`btn ${src ? 'bg-ink/8 hover:bg-ink/15' : 'bg-ultra text-white hover:bg-ink'}`}>{src ? 'Change photo' : 'Choose a photo'}</button>
@@ -60,7 +60,7 @@ export function PhotoPrint() {
               {STYLES.map((s) => <button key={s} aria-pressed={style === s} onClick={() => setStyle(s)} className={`h-11 px-4 font-bold first-letter:uppercase ${style === s ? 'bg-ink text-white' : 'bg-ink/8 hover:bg-ink/15'}`}>{s}</button>)}
             </div>
             <SizePicker value={size} onChange={setSize} />
-            <button onClick={() => { add([{ photo: { src, style }, size }], 'Your photo is in your order.'); open({ kind: 'cart' }) }} className="btn bg-ultra text-white hover:bg-ink">Add my photo, {rupees(SIZES[size].price)}</button>
+            <button onClick={() => { add([{ photo: { src, style }, size }], 'Your photo is in your order.'); open('cart') }} className="btn bg-ultra text-white hover:bg-ink">Add my photo, {rupees(SIZES[size].price)}</button>
             <p className="text-[0.9375rem]">Your photo stays on this phone or computer. You send us the original on WhatsApp.</p>
           </motion.div>
         )}

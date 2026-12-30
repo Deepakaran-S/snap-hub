@@ -1,4 +1,4 @@
-export type Theme = 'Cars' | 'Mindset' | 'Night' | 'Retro' | 'Tamil' | 'Art'
+export type Theme = 'Cars' | 'Mindset' | 'Night' | 'Retro' | 'Tamil' | 'Art' | 'Classics'
 
 export type Poster = { id: string; name: string; theme: Theme; line: string }
 
@@ -24,6 +24,11 @@ export const POSTERS: Poster[] = [
   { id: 'summa', name: 'Summa iru', theme: 'Tamil', line: 'சும்மா இரு. Just be.' },
   { id: 'lantern', name: 'Power cut', theme: 'Night', line: 'One lamp left on in the dark.' },
   { id: 'lens', name: 'Hold still', theme: 'Retro', line: 'From when a photo took some patience.' },
+  { id: 'starry-night', name: 'Starry night', theme: 'Classics', line: 'Van Gogh’s 1889 night sky, swirls and all.' },
+  { id: 'great-wave', name: 'Great wave', theme: 'Classics', line: 'Hokusai’s wave, printed in Japan around 1831.' },
+  { id: 'scream', name: 'Scream', theme: 'Classics', line: 'Edvard Munch, 1893. Still how Mondays feel.' },
+  { id: 'shipwreck', name: 'Hold on', theme: 'Classics', line: 'Turner’s Shipwreck of the Minotaur, all storm and gold light.' },
+  { id: 'deep-field', name: 'Every dot a galaxy', theme: 'Night', line: 'A Hubble photo from NASA and ESA. Nearly every speck is a galaxy.' },
   { id: 'grow', name: 'Grow slow', theme: 'Mindset', line: 'No rush. Water it anyway.' },
 ]
 
@@ -37,6 +42,7 @@ export const THEMES: { id: Theme; cover: string }[] = [
   { id: 'Retro', cover: 'loud' },
   { id: 'Tamil', cover: 'muyarchi' },
   { id: 'Art', cover: 'skull' },
+  { id: 'Classics', cover: 'starry-night' },
 ]
 
 export const posterById = (id?: string) => POSTERS.find((p) => p.id === id)
@@ -44,4 +50,4 @@ export function nameOf(id?: string) {
   const sheet = SPLIT.sheets.indexOf(id ?? '')
   return sheet >= 0 ? `${SPLIT.name}, sheet ${sheet + 1} of 3` : (posterById(id)?.name ?? 'Poster')
 }
-export const imageOf = (id: string, small = false) => `${import.meta.env.BASE_URL}posters/${id}${small ? '-s' : ''}.webp`
+export const imageOf = (id: string, small = false) => `/posters/${id}${small ? '-s' : ''}.webp`

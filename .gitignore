@@ -4,3 +4,4 @@ dist
 *.local
 .env
 _old_v1
+dist-ssr

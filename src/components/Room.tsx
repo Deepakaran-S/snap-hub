@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { WALL, type RoomId } from '../data/rooms'
 import { SIZES, type Size } from '../lib/shop'
 
-const url = (id: RoomId) => `${import.meta.env.BASE_URL}rooms/${id}.webp`
+const url = (id: RoomId) => `/rooms/${id}.webp`
 
 /** A room picture that fills its box. Anything inside is placed in wall millimetres, so sizes are real. */
 export function Room({ id, zoom = 1, focus = [50, 40], children }: { id: RoomId; zoom?: number; focus?: [number, number]; children?: ReactNode }) {

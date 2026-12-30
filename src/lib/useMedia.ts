@@ -8,5 +8,6 @@ export function useMedia(query: string) {
       return () => m.removeEventListener('change', done)
     },
     () => matchMedia(query).matches,
+    () => false, // the ready-made HTML is the phone layout
   )
 }

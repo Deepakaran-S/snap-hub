@@ -2,12 +2,11 @@ import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { imageOf, nameOf, POSTERS } from '../data/posters'
 import { useMedia } from '../lib/useMedia'
-import { useShop } from '../lib/store'
+import { go, Link } from '../lib/router'
 
 export function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const label = useRef<HTMLDivElement>(null)
-  const open = useShop((s) => s.open)
   const calm = useMedia('(prefers-reduced-motion: reduce)')
   const [flat, setFlat] = useState(false) // no WebGL: show a plain wall of images
   const [hot, setHot] = useState<string | null>(null)
@@ -19,11 +18,11 @@ export function Hero() {
     import('./wallScene')
       .then(({ startWall }) => {
         if (gone || !canvas.current) return
-        stop = startWall(canvas.current, calm, { hover: setHot, pick: (id) => open({ kind: 'poster', id }), ready: () => {} })
+        stop = startWall(canvas.current, calm, { hover: setHot, pick: (id) => go(`/posters/${id}`), ready: () => {} })
       })
       .catch(() => setFlat(true))
     return () => { gone = true; stop?.() }
-  }, [calm, open])
+  }, [calm])
 
   const rise = (delay: number) => ({ initial: { y: '105%' }, animate: { y: 0 }, transition: { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] as const } })
 
@@ -46,10 +45,10 @@ export function Hero() {
           <span className="-mt-[0.06em] block overflow-hidden pb-[0.12em]"><motion.span className="block" {...rise(0.35)}>every inch</motion.span></span>
         </h1>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-5 *:pointer-events-auto">
-          <p className="max-w-md text-lg leading-snug wide:text-xl">Wall posters from ₹20. Any three A5 for ₹100. Order on WhatsApp in a minute.</p>
+          <p className="max-w-md text-lg leading-snug wide:text-xl">Wall posters from ₹20. Any three A5 for ₹100. Order on WhatsApp, delivered all over India.</p>
           <div className="flex gap-2">
-            <a href="#posters" className="btn bg-sticker text-ink hover:bg-white">Shop posters</a>
-            <a href="#photo" className="btn bg-white/15 backdrop-blur-md hover:bg-white/25">Print my photo</a>
+            <Link to="/#posters" className="btn bg-sticker text-ink hover:bg-white">Shop posters</Link>
+            <Link to="/#photo" className="btn bg-white/15 backdrop-blur-md hover:bg-white/25">Print my photo</Link>
           </div>
         </div>
       </div>

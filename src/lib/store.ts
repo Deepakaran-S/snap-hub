@@ -6,7 +6,7 @@ export type PhotoStyle = 'edge to edge' | 'white border'
 export type Photo = { src: string; style: PhotoStyle }
 export type Item = { id: string; posterId?: string; photo?: Photo; size: Size }
 export type NewItem = Omit<Item, 'id'>
-export type Panel = { kind: 'cart' } | { kind: 'poster'; id: string; size?: Size } | null
+export type Panel = 'cart' | null
 
 type State = {
   items: Item[]

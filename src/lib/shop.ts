@@ -6,6 +6,9 @@ export const SHOP = {
   instagram: 'https://www.instagram.com/snap_hubzz',
 }
 
+/** The live address. Change it here if the shop moves to its own domain. */
+export const SITE = 'https://snap-hubz.netlify.app'
+
 export type Size = 'A6' | 'A5' | 'A4'
 
 export const SIZES: Record<Size, { mm: [number, number]; price: number; packOf3?: number; note: string }> = {

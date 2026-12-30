@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { nameOf, POSTERS } from '../data/posters'
 import { nextPack, priceOrder } from '../lib/pricing'
 import { rupees, SIZE_KEYS, SIZES, type Size } from '../lib/shop'
+import { go } from '../lib/router'
 import { useShop } from '../lib/store'
 import { whatsappLink } from '../lib/whatsapp'
 import { Paper } from './Paper'
@@ -18,7 +19,7 @@ export function Cart() {
       <div className="flex min-h-full flex-col items-start gap-5 p-6">
         <h2 className="big text-5xl">Nothing here yet</h2>
         <p className="text-lg">Add a poster and it shows up here.</p>
-        <button onClick={() => { open(null); setTimeout(() => document.getElementById('posters')?.scrollIntoView(), 60) }} className="btn bg-ultra text-white hover:bg-ink">Shop posters</button>
+        <button onClick={() => { open(null); go('/#posters') }} className="btn bg-ultra text-white hover:bg-ink">Shop posters</button>
       </div>
     )
 

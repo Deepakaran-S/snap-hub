@@ -1,8 +1,11 @@
+import { LINKS } from '../data/pages'
+import { Link } from '../lib/router'
 import { rupees, SHOP, SIZE_KEYS, SIZES } from '../lib/shop'
 
 const ASK = [
   ['How do I order?', 'Add posters, open your order and tap Order on WhatsApp. The list and total are already typed. Send it with your address.'],
   ['How do I pay?', 'We confirm the total with delivery in the chat, then tell you how to pay.'],
+  ['Where do you deliver?', 'All over India. Send your address in the chat and we confirm the delivery charge before you pay.'],
   ['Which photo works best?', 'The original from your gallery. Photos forwarded on WhatsApp lose quality, so send yours as a document.'],
   ['Can I mix designs in a pack?', 'Yes. Any three posters of the same size count, your own photos too.'],
 ]
@@ -42,6 +45,9 @@ export function Help() {
           </div>
         </div>
       </div>
+      <nav aria-label="All pages" className="border-t-2 border-white/35 px-4 py-8 wide:px-8">
+        <ul className="flex flex-wrap gap-x-7 gap-y-3 font-semibold">{LINKS.map((l) => <li key={l.path}><Link to={l.path} className="inline-block py-1 hover:text-sticker">{l.name}</Link></li>)}</ul>
+      </nav>
       <p aria-hidden className="big -mb-[0.13em] pt-4 text-center text-[15.4vw] whitespace-nowrap text-sticker">Snap_Hub</p>
     </footer>
   )

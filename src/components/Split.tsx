@@ -9,7 +9,7 @@ import { Paper } from './Paper'
 const START = [{ x: -34, y: 46, r: -13 }, { x: 5, y: -58, r: 7 }, { x: 36, y: 40, r: 15 }]
 
 /** Three loose sheets slide together into one car as you scroll. */
-export function Split() {
+export function Split({ title: Title = 'h2' }: { title?: 'h1' | 'h2' }) {
   const track = useRef<HTMLElement>(null)
   const calm = useMedia('(prefers-reduced-motion: reduce)')
   const { add, open } = useShop()
@@ -19,13 +19,13 @@ export function Split() {
   return (
     <section ref={track} aria-label="Three-sheet poster" className="relative bg-sticker" style={{ height: calm ? 'auto' : '230vh' }}>
       <div className="sticky top-0 flex min-h-svh flex-col items-center justify-center gap-[4.5vh] overflow-hidden px-4 pt-20 pb-8 wide:px-8">
-        <h2 className="big w-full text-center text-[clamp(2.7rem,6.3vw,7rem)]">One car. Three sheets.</h2>
+        <Title className="big w-full text-center text-[clamp(2.7rem,6.3vw,7rem)]">{Title === 'h1' ? '3-piece car poster' : 'One car. Three sheets.'}</Title>
         <div className="flex w-full max-w-[min(64rem,112vh)] gap-[1.2%]">
           {SPLIT.sheets.map((id, i) => <Loose key={id} id={id} start={START[i]} done={eased} calm={calm} />)}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           <p className="max-w-md text-lg leading-snug">Three A4 posters, 65 cm across on your wall. Leave a finger’s gap between them.</p>
-          <button onClick={() => { add(SPLIT.sheets.map((posterId) => ({ posterId, size: 'A4' as const })), `${SPLIT.name}, three A4 sheets, added.`); open({ kind: 'cart' }) }} className="btn bg-ink text-white hover:bg-ultra">Get the set for {rupees(SIZES.A4.price * 3)}</button>
+          <button onClick={() => { add(SPLIT.sheets.map((posterId) => ({ posterId, size: 'A4' as const })), `${SPLIT.name}, three A4 sheets, added.`); open('cart') }} className="btn bg-ink text-white hover:bg-ultra">Get the set for {rupees(SIZES.A4.price * 3)}</button>
         </div>
       </div>
     </section>
