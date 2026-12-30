@@ -25,5 +25,6 @@ Check https://github.com/KhronosGroup/glTF-Sample-Assets and keep the credit if 
 
 ## Deploys
 
-Every push to `main` goes live on Netlify through `.github/workflows/deploy.yml`. Pull requests get a preview link.
-It needs two repository secrets: `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`.
+Netlify is linked to this repo. Every push to `main` goes live at https://snap-hubz.netlify.app,
+and a build that fails is never published. Settings are in `netlify.toml`.
+GitHub Actions (`.github/workflows/ci.yml`) type-checks and builds every push and pull request.
