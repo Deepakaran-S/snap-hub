@@ -1,4 +1,4 @@
-# Snap Hub
+# Snap Hubz
 
 Poster shop with no backend. Orders open in WhatsApp with the list and total typed out.
 

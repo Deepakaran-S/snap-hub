@@ -6,7 +6,7 @@ import { useShop } from '../lib/store'
 export const Logo = ({ className = '' }: { className?: string }) => (
   <span className={`mid inline-flex items-center gap-2 ${className}`}>
     <svg viewBox="0 0 32 26" className="h-[0.95em]" aria-hidden><path fill="currentColor" fillRule="evenodd" d="M10 0h12l3 5h7v21H0V5h7Zm6 8a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 3.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6Z" /></svg>
-    Snap_Hub
+    Snap Hubz
   </span>
 )
 
@@ -20,7 +20,7 @@ export function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-30 transition-colors duration-300 text-white ${solid || !home ? 'bg-ink' : ''} on-dark`}>
       <div className="flex h-16 items-center justify-between gap-4 px-4 wide:px-8">
-        <Link to="/" aria-label="Snap Hub home"><Logo className="text-xl wide:text-2xl" /></Link>
+        <Link to="/" aria-label="Snap Hubz home"><Logo className="text-xl wide:text-2xl" /></Link>
         <nav aria-label="Main" className="flex items-center gap-7 font-semibold">
           <Link to="/#posters" className="hidden hover:text-sticker wide:block">Posters</Link>
           <Link to="/room-poster-sets" className="hidden hover:text-sticker wide:block">Whole walls</Link>

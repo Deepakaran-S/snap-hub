@@ -1,6 +1,6 @@
 // Prices, contact details and sizes. Change them here and the whole site follows.
 export const SHOP = {
-  name: 'Snap_Hub',
+  name: 'Snap Hubz',
   whatsapp: '919944700198', // country code + number, no plus sign
   whatsappDisplay: '99447 00198',
   instagram: 'https://www.instagram.com/snap_hubzz',

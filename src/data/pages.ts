@@ -29,22 +29,22 @@ const high = SIZES.A4.price
 export function metaFor(path: string): Meta | null {
   const crumb = (name: string) => [{ name: 'Home', path: '/' }, { name, path }]
   if (path === '/')
-    return { title: `Wall posters online from ${rupees(low)} | Snap Hub`, description: `Buy wall posters online from ${rupees(low)}. Any three A5 for ${rupees(SIZES.A5.packOf3!)}. Cars, Tamil, motivational and custom photo posters, delivered all over India.`, image: 'home', crumbs: [] }
+    return { title: `Wall posters online from ${rupees(low)} | Snap Hubz`, description: `Buy wall posters online from ${rupees(low)}. Any three A5 for ${rupees(SIZES.A5.packOf3!)}. Cars, Tamil, motivational and custom photo posters, delivered all over India.`, image: 'home', crumbs: [] }
   if (path === '/custom-photo-posters')
-    return { title: `Custom photo posters from ${rupees(low)} | Snap Hub`, description: `Print your own photo as a wall poster in A6, A5 or A4 from ${rupees(low)}. See it on a wall at real size, then order on WhatsApp. Delivery all over India.`, image: 'photo', crumbs: crumb('Custom photo posters'), product: { name: 'Custom photo poster', low, high } }
+    return { title: `Custom photo posters from ${rupees(low)} | Snap Hubz`, description: `Print your own photo as a wall poster in A6, A5 or A4 from ${rupees(low)}. See it on a wall at real size, then order on WhatsApp. Delivery all over India.`, image: 'photo', crumbs: crumb('Custom photo posters'), product: { name: 'Custom photo poster', low, high } }
   if (path === '/room-poster-sets')
-    return { title: 'Room poster sets for bedroom and desk | Snap Hub', description: 'Ready-made wall poster sets for a bedroom, study desk or living room. See each set on a real-size wall and order all of it in one go. Delivery all over India.', image: 'rooms', crumbs: crumb('Room poster sets') }
+    return { title: 'Room poster sets for bedroom and desk | Snap Hubz', description: 'Ready-made wall poster sets for a bedroom, study desk or living room. See each set on a real-size wall and order all of it in one go. Delivery all over India.', image: 'rooms', crumbs: crumb('Room poster sets') }
   if (path === '/3-piece-car-poster')
-    return { title: `3-piece car poster, ${rupees(high * 3)} for the set | Snap Hub`, description: `One orange sports car split across three A4 posters, about 65 cm wide on the wall. ${rupees(high * 3)} for all three, delivered all over India.`, image: 'split', crumbs: crumb('3-piece car poster'), product: { name: `${SPLIT.name}, 3-piece car poster`, low: high * 3, high: high * 3 } }
+    return { title: `3-piece car poster, ${rupees(high * 3)} for the set | Snap Hubz`, description: `One orange sports car split across three A4 posters, about 65 cm wide on the wall. ${rupees(high * 3)} for all three, delivered all over India.`, image: 'split', crumbs: crumb('3-piece car poster'), product: { name: `${SPLIT.name}, 3-piece car poster`, low: high * 3, high: high * 3 } }
   const theme = THEME_PAGES.find((p) => p.path === path)
   if (theme) {
     const names = POSTERS.filter((p) => p.theme === theme.theme).map((p) => p.name)
-    return { title: `${theme.name} from ${rupees(low)} | Snap Hub`, description: `${theme.name} in A6, A5 and A4 from ${rupees(low)}: ${names.slice(0, 4).join(', ')}. Order on WhatsApp, delivered all over India.`, image: POSTERS.find((p) => p.theme === theme.theme)!.id, crumbs: crumb(theme.name) }
+    return { title: `${theme.name} from ${rupees(low)} | Snap Hubz`, description: `${theme.name} in A6, A5 and A4 from ${rupees(low)}: ${names.slice(0, 4).join(', ')}. Order on WhatsApp, delivered all over India.`, image: POSTERS.find((p) => p.theme === theme.theme)!.id, crumbs: crumb(theme.name) }
   }
   const poster = path.startsWith('/posters/') ? posterById(path.slice(9)) : undefined
   if (poster) {
     const { name, path: up } = pageOf(poster.theme)
-    return { title: `${poster.name} poster, ${rupees(low)} to ${rupees(high)} | Snap Hub`, description: `${poster.line} ${poster.name} wall poster in A6, A5 and A4 from ${rupees(low)}, delivered all over India.`, image: poster.id, crumbs: [{ name: 'Home', path: '/' }, { name, path: up }, { name: poster.name, path }], product: { name: `${poster.name} poster`, low, high } }
+    return { title: `${poster.name} poster, ${rupees(low)} to ${rupees(high)} | Snap Hubz`, description: `${poster.line} ${poster.name} wall poster in A6, A5 and A4 from ${rupees(low)}, delivered all over India.`, image: poster.id, crumbs: [{ name: 'Home', path: '/' }, { name, path: up }, { name: poster.name, path }], product: { name: `${poster.name} poster`, low, high } }
   }
   return null
 }
@@ -57,8 +57,8 @@ export function structuredData(path: string, meta: Meta) {
   const image = `${SITE}/share/${meta.image}.jpg`
   if (path === '/')
     graph.push(
-      { '@type': 'WebSite', name: 'Snap Hub', alternateName: SHOP.name, url: `${SITE}/` },
-      { '@type': 'OnlineStore', name: 'Snap Hub', url: `${SITE}/`, image, logo: `${SITE}/favicon.svg`, sameAs: [SHOP.instagram], contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: `+${SHOP.whatsapp}`, areaServed: 'IN' } },
+      { '@type': 'WebSite', name: 'Snap Hubz', alternateName: ['snaphubz', 'Snap_Hub', 'snap_hubzz'], url: `${SITE}/` },
+      { '@type': 'OnlineStore', name: 'Snap Hubz', alternateName: ['snaphubz', 'Snap_Hub', 'snap_hubzz'], url: `${SITE}/`, image, logo: `${SITE}/favicon.svg`, sameAs: [SHOP.instagram], contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: `+${SHOP.whatsapp}`, areaServed: 'IN' } },
     )
   if (meta.crumbs.length)
     graph.push({ '@type': 'BreadcrumbList', itemListElement: meta.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${SITE}${c.path}` })) })
@@ -66,7 +66,7 @@ export function structuredData(path: string, meta: Meta) {
     const poster = path.startsWith('/posters/') ? `${SITE}${path}.webp` : image
     const { name, low, high } = meta.product
     graph.push({
-      '@type': 'Product', name, description: meta.description, image: [poster], brand: { '@type': 'Brand', name: 'Snap Hub' },
+      '@type': 'Product', name, description: meta.description, image: [poster], brand: { '@type': 'Brand', name: 'Snap Hubz' },
       offers: low === high
         ? { '@type': 'Offer', price: low, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: `${SITE}${path}` }
         : { '@type': 'AggregateOffer', lowPrice: low, highPrice: high, offerCount: 3, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: `${SITE}${path}` },

@@ -44,7 +44,7 @@ export function App() {
   // The ready-made HTML already has the right title. This keeps it right as people move around.
   useEffect(() => {
     const meta = metaFor(path)
-    document.title = meta?.title ?? 'Page not found | Snap Hub'
+    document.title = meta?.title ?? 'Page not found | Snap Hubz'
     if (!meta) return
     document.querySelector('meta[name=description]')?.setAttribute('content', meta.description)
     document.querySelector('link[rel=canonical]')?.setAttribute('href', SITE + path)

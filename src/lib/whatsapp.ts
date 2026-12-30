@@ -11,7 +11,7 @@ export function whatsappLink(items: Item[]) {
   }
   const photos = items.filter((i) => i.photo).length
   const text = [
-    'Hi Snap Hub! I want to order:',
+    'Hi Snap Hubz! I want to order:',
     '',
     ...[...lines].map(([name, n]) => `${n} x ${name}`),
     '',

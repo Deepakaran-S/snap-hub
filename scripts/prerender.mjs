@@ -22,7 +22,7 @@ for (const path of ALL_PATHS) {
     <meta name="description" content="${esc(m.description)}" />
     <link rel="canonical" href="${url}" />
     <meta property="og:type" content="${m.product ? 'product' : 'website'}" />
-    <meta property="og:site_name" content="Snap Hub" />
+    <meta property="og:site_name" content="Snap Hubz" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="${esc(m.title)}" />
     <meta property="og:description" content="${esc(m.description)}" />
@@ -38,7 +38,7 @@ for (const path of ALL_PATHS) {
   writeFileSync(file, html)
 }
 
-writeFileSync('dist/404.html', page('/404', '<title>Page not found | Snap Hub</title><meta name="robots" content="noindex" />'))
+writeFileSync('dist/404.html', page('/404', '<title>Page not found | Snap Hubz</title><meta name="robots" content="noindex" />'))
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

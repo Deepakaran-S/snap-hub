@@ -48,7 +48,7 @@ export function Help() {
       <nav aria-label="All pages" className="border-t-2 border-white/35 px-4 py-8 wide:px-8">
         <ul className="flex flex-wrap gap-x-7 gap-y-3 font-semibold">{LINKS.map((l) => <li key={l.path}><Link to={l.path} className="inline-block py-1 hover:text-sticker">{l.name}</Link></li>)}</ul>
       </nav>
-      <p aria-hidden className="big -mb-[0.13em] pt-4 text-center text-[15.4vw] whitespace-nowrap text-sticker">Snap_Hub</p>
+      <p aria-hidden className="big -mb-[0.13em] pt-4 text-center text-[14vw] whitespace-nowrap text-sticker">Snap Hubz</p>
     </footer>
   )
 }
